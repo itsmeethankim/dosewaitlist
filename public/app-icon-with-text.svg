@@ -1,0 +1,46 @@
+<svg viewBox="0 0 1024 1024" width="1024" height="1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f1114"/>
+      <stop offset="100%" stop-color="#13151a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="512" cy="420" r="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="420" r="380" fill="url(#glow)"/>
+
+  <!-- Side chains -->
+  <line x1="228" y1="468" x2="228" y2="540" stroke="#e2e8f0" stroke-width="9" opacity="0.18" stroke-linecap="round"/>
+  <circle cx="228" cy="558" r="12" fill="#e2e8f0" opacity="0.12"/>
+  <line x1="378" y1="358" x2="378" y2="430" stroke="#cbd5e1" stroke-width="9" opacity="0.18" stroke-linecap="round"/>
+  <circle cx="378" cy="448" r="12" fill="#cbd5e1" opacity="0.12"/>
+  <line x1="538" y1="468" x2="538" y2="540" stroke="#94a3b8" stroke-width="9" opacity="0.18" stroke-linecap="round"/>
+  <circle cx="538" cy="558" r="12" fill="#94a3b8" opacity="0.12"/>
+  <line x1="698" y1="358" x2="698" y2="430" stroke="#e2e8f0" stroke-width="9" opacity="0.18" stroke-linecap="round"/>
+  <circle cx="698" cy="448" r="12" fill="#e2e8f0" opacity="0.12"/>
+
+  <!-- Peptide bonds -->
+  <line x1="272" y1="408" x2="334" y2="360" stroke="#cbd5e1" stroke-width="12" opacity="0.25" stroke-linecap="round"/>
+  <line x1="422" y1="360" x2="494" y2="408" stroke="#94a3b8" stroke-width="12" opacity="0.25" stroke-linecap="round"/>
+  <line x1="582" y1="408" x2="654" y2="360" stroke="#cbd5e1" stroke-width="12" opacity="0.25" stroke-linecap="round"/>
+
+  <!-- Amino acid nodes -->
+  <circle cx="228" cy="420" r="42" fill="#e2e8f0"/>
+  <circle cx="378" cy="312" r="42" fill="#cbd5e1"/>
+  <circle cx="538" cy="420" r="42" fill="#94a3b8"/>
+  <circle cx="698" cy="312" r="42" fill="#e2e8f0"/>
+
+  <!-- Text: Dose -->
+  <text x="390" y="730" font-family="Outfit, -apple-system, Helvetica Neue, sans-serif" font-weight="700" font-size="136" fill="#e2e8f0" letter-spacing="-3" text-anchor="middle">Dose</text>
+
+  <!-- Text: AI -->
+  <text x="610" y="730" font-family="Outfit, -apple-system, Helvetica Neue, sans-serif" font-weight="700" font-size="136" fill="#e2e8f0" opacity="0.3" letter-spacing="-3" text-anchor="middle">AI</text>
+</svg>
