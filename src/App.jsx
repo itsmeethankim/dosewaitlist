@@ -184,6 +184,45 @@ const marqueeItems = [
   'NAD+', 'KPV', 'Dihexa', 'DSIP',
 ]
 
+const heroSignals = [
+  'Private early access',
+  'Personalized protocols',
+  'Dose math handled',
+]
+
+const previewCallouts = [
+  {
+    title: 'Protocol builder',
+    desc: 'Turn goals, compounds, and timing into one structured plan.',
+    className: 'preview-callout preview-callout--left',
+  },
+  {
+    title: 'Cycle clarity',
+    desc: 'See today, the current cycle, and what changes next at a glance.',
+    className: 'preview-callout preview-callout--top',
+  },
+  {
+    title: 'Less manual math',
+    desc: 'Keep dose and reconstitution details in one place instead of scattered notes.',
+    className: 'preview-callout preview-callout--right',
+  },
+]
+
+const proofItems = [
+  {
+    title: 'Protocol builder',
+    desc: 'Build a plan around your goals instead of stitching together advice from chats and spreadsheets.',
+  },
+  {
+    title: 'Dose calculator',
+    desc: 'Review exact dose sizes and reconstitution math before you start a cycle.',
+  },
+  {
+    title: 'Cycle tracking',
+    desc: 'Keep your active protocol, recent doses, and progress in one calmer daily view.',
+  },
+]
+
 function Marquee() {
   return (
     <div className="marquee-wrap">
@@ -349,15 +388,15 @@ function Section({ children, className = '', id }) {
 /* ── Feature Card ──────────────────────────────────────── */
 const features = [
   {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2L2 7l10 5 10-5-10-5z" />
-        <path d="M2 17l10 5 10-5" />
-        <path d="M2 12l10 5 10-5" />
-      </svg>
-    ),
-    title: 'AI-Powered Protocols',
-    desc: 'Personalized peptide stacks built around your goals and biology.',
+    eyebrow: 'Why it feels different',
+    title: 'Built around real protocol decisions',
+    desc: 'DoseAI is designed for the questions people usually solve with screenshots, notes, spreadsheets, and mental math.',
+    points: [
+      'Goal-based protocol setup',
+      'Clear cycle planning and timing',
+      'One place for dose context and tracking',
+    ],
+    className: 'feature-card feature-card--hero',
   },
   {
     icon: (
@@ -366,8 +405,9 @@ const features = [
         <path d="M12 6v6l4 2" />
       </svg>
     ),
-    title: 'Precision Dosing',
-    desc: 'Exact doses, timing, and cycles — no guesswork required.',
+    title: 'Review exact dosing and timing',
+    desc: 'Get dose sizes, cycle length, and reconstitution details in a format that feels controlled instead of improvised.',
+    className: 'feature-card',
   },
   {
     icon: (
@@ -375,8 +415,9 @@ const features = [
         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
       </svg>
     ),
-    title: 'Track Every Cycle',
-    desc: 'Log injections and monitor your results week over week.',
+    title: 'Track each cycle with less guesswork',
+    desc: 'Keep your active plan, recent doses, and progress in one daily workflow as your protocol evolves.',
+    className: 'feature-card',
   },
 ]
 
@@ -384,20 +425,20 @@ const features = [
 const steps = [
   {
     num: '01',
-    title: 'Tell us your goals',
-    desc: 'Answer a few questions about your experience level, health goals, and preferences. DoseAI uses this to build a protocol tailored to you.',
+    title: 'Set your goals and protocol context',
+    desc: 'Share your goals, experience, and preferred compounds so DoseAI can assemble a protocol that feels considered instead of generic.',
     img: '/images/mockups/landing.png',
   },
   {
     num: '02',
-    title: 'Get your protocol',
-    desc: 'Receive a complete peptide stack with precise dosing schedules, cycle lengths, and reconstitution instructions — ready to follow.',
+    title: 'Review exact dosing and timing',
+    desc: 'See dose sizes, cycle length, and reconstitution math laid out clearly before you begin.',
     img: '/images/mockups/plan-reveal.png',
   },
   {
     num: '03',
-    title: 'Track & optimize',
-    desc: 'Log every dose, track your cycle progress, and let the dosage calculator handle the math. DoseAI adapts as you go.',
+    title: 'Track each cycle in one place',
+    desc: 'Log doses, follow your progress, and keep the important details easy to revisit as your protocol evolves.',
     img: '/images/mockups/dashboard.png',
   },
 ]
@@ -458,7 +499,7 @@ export default function App() {
             {...heroFade}
             transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
-            DoseAI builds your protocol, handles the dosing math, and tracks every cycle — so you can stop second-guessing and start pinning with confidence.
+            DoseAI builds your protocol, lays out the dosing math, and keeps each cycle organized in one calmer workflow.
           </motion.p>
 
           <motion.div
@@ -467,6 +508,15 @@ export default function App() {
             style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
           >
             <WaitlistForm id="email-hero" />
+            <p className="hero-note">Join the private waitlist for first access. No spam, just launch updates and product milestones.</p>
+            <div className="hero-signals" aria-label="DoseAI highlights">
+              {heroSignals.map((item) => (
+                <span className="hero-signal" key={item}>
+                  <span className="hero-signal-dot" />
+                  {item}
+                </span>
+              ))}
+            </div>
           </motion.div>
         </div>
 
@@ -502,17 +552,56 @@ export default function App() {
 
       {/* ─── App Preview ─── */}
       <Section className="section-preview">
+        <motion.p
+          className="section-label"
+          {...fade}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Inside DoseAI
+        </motion.p>
+        <motion.h2
+          className="section-heading"
+          {...fade}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Product proof, not just a promise
+        </motion.h2>
+        <motion.p
+          className="preview-copy"
+          {...fade}
+          transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+        >
+          The product should feel like the premium object on the page. This view shows how DoseAI turns a protocol into a clean daily dashboard.
+        </motion.p>
         <motion.div
-          className="preview-phone-wrap"
+          className="preview-stage"
           {...fade}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
         >
+          {previewCallouts.map((item) => (
+            <div className={item.className} key={item.title}>
+              <span className="preview-callout-label">{item.title}</span>
+              <p>{item.desc}</p>
+            </div>
+          ))}
           <PhoneMockup
             src="/images/mockups/dashboard.png"
             alt="DoseAI dashboard showing dose tracking and cycle progress"
             className="preview-phone"
           />
           <div className="preview-glow" />
+        </motion.div>
+        <motion.div
+          className="proof-strip"
+          {...fade}
+          transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {proofItems.map((item) => (
+            <article className="proof-card" key={item.title}>
+              <span className="proof-card-kicker">{item.title}</span>
+              <p>{item.desc}</p>
+            </article>
+          ))}
         </motion.div>
       </Section>
 
@@ -523,26 +612,34 @@ export default function App() {
           {...fade}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          What you get
+          Why join
         </motion.p>
         <motion.h2
           className="section-heading"
           {...fade}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          Everything to run your protocol
+          A more controlled protocol workflow
         </motion.h2>
         <div className="features-grid">
           {features.map((f, i) => (
             <motion.div
-              className="feature-card"
+              className={f.className}
               key={f.title}
               {...fade}
               transition={{ duration: 0.6, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="feature-icon">{f.icon}</div>
+              {f.icon ? <div className="feature-icon">{f.icon}</div> : null}
+              {f.eyebrow ? <p className="feature-eyebrow">{f.eyebrow}</p> : null}
               <h3 className="feature-title">{f.title}</h3>
               <p className="feature-desc">{f.desc}</p>
+              {f.points ? (
+                <ul className="feature-points">
+                  {f.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              ) : null}
             </motion.div>
           ))}
         </div>
@@ -562,7 +659,7 @@ export default function App() {
           {...fade}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          From goals to gains in 3 steps
+          From goals to a cleaner cycle in 3 steps
         </motion.h2>
 
         <div className="steps-list">
@@ -588,26 +685,56 @@ export default function App() {
 
       {/* ─── Bottom CTA ─── */}
       <Section className="section-cta" id="join">
+        <motion.div
+          className="cta-panel"
+          {...fade}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <p className="section-label">Private Waitlist</p>
+          <h2 className="section-heading">
+            Get first access when DoseAI opens
+          </h2>
+          <p className="subtext">
+            Join for launch updates, early invites, and product milestones. Your inbox only gets what is relevant to the waitlist.
+          </p>
+          <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <WaitlistForm id="email-bottom" />
+          </div>
+        </motion.div>
+      </Section>
+
+      <Section className="section-trust">
+        <motion.p
+          className="section-label"
+          {...fade}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          Trust
+        </motion.p>
         <motion.h2
           className="section-heading"
           {...fade}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          Ready to optimize your protocol?
+          Responsible by design
         </motion.h2>
-        <motion.p
-          className="subtext"
-          {...fade}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        >
-          Join the waitlist for early access when we launch.
-        </motion.p>
         <motion.div
+          className="trust-grid"
           {...fade}
-          transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
+          transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         >
-          <WaitlistForm id="email-bottom" />
+          <article className="trust-card trust-card--disclaimer">
+            <span className="trust-card-label">Medical responsibility</span>
+            <p>
+              DoseAI is for educational and informational purposes only and is not a substitute for advice from a licensed healthcare provider.
+            </p>
+          </article>
+          <article className="trust-card">
+            <span className="trust-card-label">Privacy</span>
+            <p>
+              Join the waitlist with your email and receive launch-related updates only. No extra lists, no noisy drip sequence.
+            </p>
+          </article>
         </motion.div>
       </Section>
 
